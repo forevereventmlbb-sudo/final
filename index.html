@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>secret</title>
+<style>
+  :root{
+    --bg1:#e8a5d7;
+    --bg2:#c76db1;
+    --pink:#ff6fa5;
+    --pink-soft:#ffc2d9;
+    --gold:#ffd166;
+    --text:#fff5f8;
+  }
+  *{box-sizing:border-box;}
+  html,body{
+    margin:0; padding:0; height:100%;
+    background:radial-gradient(ellipse at top, var(--bg2), var(--bg1));
+    font-family:'Segoe UI', system-ui, sans-serif;
+    overflow:hidden;
+    color:var(--text);
+  }
+  .sky{
+    position:fixed; inset:0; overflow:hidden; pointer-events:none;
+  }
+  .heart{
+    position:absolute;
+    bottom:-10%;
+    font-size:1.4rem;
+    color:var(--pink-soft);
+    opacity:0.55;
+    animation:float linear infinite;
+    user-select:none;
+  }
+  @keyframes float{
+    to{ transform:translateY(-120vh) rotate(20deg); opacity:0; }
+  }
+  .stage{
+    position:relative;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:24px;
+  }
+  .card{
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.14);
+    backdrop-filter:blur(10px);
+    border-radius:24px;
+    padding:40px 32px;
+    max-width:420px;
+    width:100%;
+    box-shadow:0 20px 60px rgba(0,0,0,0.35);
+    transition:transform .4s ease;
+  }
+  .eyebrow{
+    letter-spacing:.3em;
+    font-size:.7rem;
+    text-transform:uppercase;
+    color:#ffffff;
+    margin-bottom:14px;
+  }
+  h1{
+    font-size:clamp(1.6rem, 5vw, 2.3rem);
+    margin:0 0 8px;
+    line-height:1.25;
+  }
+  .sub{
+    font-size:.95rem;
+    color:var(--pink-soft);
+    margin-bottom:30px;
+  }
+  .buttons{
+    position:relative;
+    display:flex;
+    gap:16px;
+    justify-content:center;
+    min-height:70px;
+  }
+  button{
+    border:none;
+    border-radius:999px;
+    padding:14px 30px;
+    font-size:1rem;
+    font-weight:600;
+    cursor:pointer;
+    transition:transform .15s ease;
+  }
+  #yes{
+    background:linear-gradient(135deg, var(--pink), #ff8fb8);
+    color:#3a1030;
+    box-shadow:0 8px 24px rgba(255,111,165,0.45);
+  }
+  #yes:hover{ transform:scale(1.06); }
+  #no{
+    background: transparent;
+    border:1px solid rgba(255,255,255,0.4);
+    color:var(--text);
+    position:relative;
+  }
+  .after{
+    display:none;
+  }
+  .after.show{
+    display:block;
+    animation:pop .5s ease;
+  }
+  @keyframes pop{
+    from{ transform:scale(.7); opacity:0; }
+    to{ transform:scale(1); opacity:1; }
+  }
+  .before.hide{ display:none; }
+  .after h1{ color:var(--pink); }
+  .after .sub{ color:var(--pink-soft); }
+
+  .top-gif{
+    width:80px;
+    height:80px;
+    object-fit:cover;
+    border-radius:10%;
+    margin-bottom:14px;
+    box-shadow:0 6px 20px rgba(255,111,165,0.4);
+  }
+  .reaction-gif{
+    width:160px;
+    border-radius:16px;
+    margin:14px auto 4px;
+    display:block;
+    box-shadow:0 10px 30px rgba(0,0,0,0.35);
+  }
+  .reaction-gif.hide{ display:none; }
+  .final-gif{
+    width:100px;
+    border-radius:16px;
+    margin:0 auto 16px;
+    display:block;
+    box-shadow:0 10px 30px rgba(0,0,0,0.35);
+  }
+
+  /* Updated watermark opacity to 0.5 */
+  .creator-tag {
+    position: fixed;
+    bottom: 15px;
+    right: 15px;
+    opacity: 0.5; 
+    font-size: 0.8rem;
+    color: #ffffff;
+    pointer-events: none;
+    z-index: 100;
+  }
+</style>
+</head>
+
+<body onclick="initAudio()">
+
+<!-- Audio Elements -->
+<audio id="bg-music" loop>
+  <source src="" type="audio/mpeg">
+</audio>
+<audio id="bg-music-sad" loop>
+  <source src="" type="audio/mpeg">
+</audio>
+<audio id="sfx-no">
+  <source src="https://www.myinstants.com/media/sounds/banana-cat-crying.mp3" type="audio/mpeg">
+</audio>
+<audio id="sfx-yes">
+  <source src="https://www.myinstants.com/media/sounds/kids-cheering-sound-effect-no-copyright-free-to-use.mp3" type="audio/mpeg">
+</audio>
+
+<div class="sky" id="sky"></div>
+
+<div class="creator-tag">Created by Moreno</div>
+
+<div class="stage">
+  <div class="card">
+    <div class="before" id="before">
+      <div class="eyebrow">I Have Something to Ask You</div>
+      <img class="top-gif" src="https://media.tenor.com/UvpVq0eLvR0AAAAj/milk-milk-and-mocha.gif" alt="heart">
+      <h1 id="question">Will you be my girlfriend? 💗</h1>
+      <p class="sub" id="subtext">Take your time.😁</p>
+      
+      <img class="reaction-gif hide" id="cryGif1" src="https://media1.tenor.com/m/L29p39qemJIAAAAd/crying-shaking-head.gif" alt="crying1">
+      <img class="reaction-gif hide" id="cryGif2" src="https://media1.tenor.com/m/5TsvyTdZ3GAAAAAd/pleurer-pleure.gif" alt="crying2">
+      <img class="reaction-gif hide" id="cryGif3" src="https://media1.tenor.com/m/dUFSMab-AH4AAAAd/dog-meme-meme-dog.gif" alt="crying3">
+      
+      <div class="buttons">
+        <button id="yes" onclick="sayYes()">Yes</button>
+        <button id="no" onclick="handleNoClick()">No</button>
+      </div>
+    </div>
+
+    <div class="after" id="after">
+      <div class="eyebrow">confirmed</div>
+      <img class="final-gif" src="https://media1.tenor.com/m/n_UO02SJckUAAAAd/happy-dance-happy.gif" alt="happy">
+      <h1>Yay! 🎉💐</h1>
+      <p class="sub">You just made me the happiest person today.💝</p>
+    </div>
+  </div>
+</div>
+
+<script>
+const noBtn = document.getElementById('no');
+const question = document.getElementById('question');
+const subtext = document.getElementById('subtext');
+const topGif = document.querySelector('.top-gif');
+const cryGif1 = document.getElementById('cryGif1');
+const cryGif2 = document.getElementById('cryGif2');
+const cryGif3 = document.getElementById('cryGif3');
+
+let noCount = 0;
+let hoverDodgeOn = false;
+let audioStarted = false;
+
+// Triggers romantic music on the very first tap/click anywhere on the screen
+function initAudio() {
+  if (!audioStarted) {
+    document.getElementById('bg-music').play();
+    audioStarted = true;
+  }
+}
+
+function dodge(){
+  noBtn.style.position = 'fixed';
+  const bw = noBtn.offsetWidth;
+  const bh = noBtn.offsetHeight;
+  const newX = Math.random() * (window.innerWidth - bw - 20) + 10;
+  const newY = Math.random() * (window.innerHeight - bh - 20) + 10;
+  noBtn.style.left = newX + 'px';
+  noBtn.style.top = newY + 'px';
+}
+
+function handleNoClick(){
+  // Play sad sound effect
+  const sfxNo = document.getElementById('sfx-no');
+  sfxNo.currentTime = 0;
+  sfxNo.play();
+
+  // Swap to sad background music
+  document.getElementById('bg-music').pause();
+  document.getElementById('bg-music-sad').play();
+
+  noCount++;
+
+  if(noCount === 1){
+    question.textContent = 'Are you sure? 🥹';
+    subtext.textContent = "It's okay, take another look before deciding.";
+    topGif.src = 'https://media1.tenor.com/m/msEscC7u-HwAAAAd/stan-twt-reaction-meme.gif';
+    cryGif1.classList.remove('hide');
+    dodge();
+  } else if(noCount === 2){
+    question.textContent = 'Please say yes 🥺';
+    subtext.textContent = "You're breaking my little heart.";
+    cryGif1.classList.add('hide');
+    cryGif2.classList.remove('hide');
+    dodge();
+  } else if(noCount >= 3){
+    question.textContent = 'Ouch...';
+    subtext.textContent = 'That one actually hurt.';
+    cryGif2.classList.add('hide');
+    cryGif3.classList.remove('hide');
+    if(!hoverDodgeOn){
+      hoverDodgeOn = true;
+      noBtn.addEventListener('mouseenter', dodge);
+      noBtn.addEventListener('touchstart', dodge);
+    }
+    dodge();
+  }
+}
+
+function sayYes(){
+  // Play Yay sound effect
+  const sfxYes = document.getElementById('sfx-yes');
+  sfxYes.currentTime = 0;
+  sfxYes.play();
+
+  // Swap back to romantic background music
+  document.getElementById('bg-music-sad').pause();
+  document.getElementById('bg-music').play();
+
+  document.getElementById('before').classList.add('hide');
+  const after = document.getElementById('after');
+  after.classList.add('show');
+  burst();
+}
+
+function burst(){
+  for(let i=0;i<40;i++){
+    const h = document.createElement('div');
+    h.className = 'heart';
+    h.textContent = ['💗','💕','✨','💖','💐'][Math.floor(Math.random()*4)];
+    h.style.left = Math.random()*100 + 'vw';
+    h.style.fontSize = (Math.random()*1.2+0.8) + 'rem';
+    h.style.animationDuration = (Math.random()*3+3) + 's';
+    document.getElementById('sky').appendChild(h);
+    setTimeout(()=>h.remove(), 7000);
+  }
+}
+
+// gentle ambient hearts
+setInterval(()=>{
+  const h = document.createElement('div');
+  h.className = 'heart';
+  h.textContent = '💗','💞';
+  h.style.left = Math.random()*100 + 'vw';
+  h.style.animationDuration = (Math.random()*4+5) + 's';
+  document.getElementById('sky').appendChild(h);
+  setTimeout(()=>h.remove(), 9000);
+}, 1200);
+</script>
+
+</body>
+</html>
